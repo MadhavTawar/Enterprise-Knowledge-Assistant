@@ -1,0 +1,16 @@
+*.pyc
+__pycache__/
+*.pyo
+.env
+venv/
+.venv/
+database/app.db
+uploads/*
+!uploads/.gitkeep
+vectorstore/*
+!vectorstore/.gitkeep
+logs/*
+!logs/.gitkeep
+*.log
+.DS_Store
+Thumbs.db

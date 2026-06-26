@@ -1,0 +1,40 @@
+{% extends "auth_layout.html" %}
+
+{% block title %}Sign in — Knowledge Assistant{% endblock %}
+
+{% block content %}
+<div class="login-card">
+    <div class="text-center">
+        <div class="login-brand">
+            <i class="bi bi-layers"></i>
+        </div>
+        <h2>Sign in</h2>
+        <p class="login-subtitle">Access your organization's knowledge base</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('login') }}">
+        <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" name="email"
+                   placeholder="you@company.com" required autofocus>
+        </div>
+        <div class="mb-4">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" class="form-control" id="password" name="password"
+                   placeholder="Enter password" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Continue</button>
+    </form>
+
+    <div class="demo-credentials mt-4">
+        <strong>Demo accounts</strong><br>
+        Admin — admin@company.com / admin123<br>
+        Employee — employee@company.com / employee123
+    </div>
+
+    <p class="text-center mt-4 mb-0 small text-muted">
+        No account? <a href="{{ url_for('register') }}" class="text-decoration-none">Register</a>
+    </p>
+</div>
+{% endblock %}
+

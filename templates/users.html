@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Users — Knowledge Assistant{% endblock %}
+
+{% block content %}
+<div class="eka-page">
+    <div class="eka-page-header">
+        <h1 class="eka-page-title">Users</h1>
+        <p class="eka-page-subtitle">Manage team access</p>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-lg-4">
+            <div class="eka-card">
+                <div class="eka-card-header">Add user</div>
+                <div class="eka-card-body">
+                    <form method="POST" action="{{ url_for('manage_users') }}">
+                        <div class="mb-3">
+                            <label class="form-label">Name</label>
+                            <input type="text" class="form-control" name="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" name="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" name="password" required minlength="6">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Role</label>
+                            <select class="form-select" name="role">
+                                <option value="employee">Employee</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-sm w-100">Create user</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="eka-card">
+                <div class="eka-card-header">All users</div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table eka-table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Created</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for user in users %}
+                                <tr>
+                                    <td>{{ user.name }}</td>
+                                    <td class="text-muted">{{ user.email }}</td>
+                                    <td>
+                                        <span class="eka-badge {% if user.role == 'admin' %}eka-badge-success{% else %}eka-badge-neutral{% endif %}">
+                                            {{ user.role }}
+                                        </span>
+                                    </td>
+                                    <td class="text-muted">{{ user.created_at[:10] if user.created_at else '—' }}</td>
+                                    <td>
+                                        {% if user.id != auth_user.id %}
+                                        <form method="POST" action="{{ url_for('delete_user', user_id=user.id) }}"
+                                              onsubmit="return confirm('Delete this user?')">
+                                            <button type="submit" class="eka-icon-btn" title="Delete">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                        {% else %}
+                                        <span class="text-muted small">You</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

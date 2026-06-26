@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Chat — Knowledge Assistant{% endblock %}
+
+{% block content %}
+<div class="chat-container d-flex">
+    <div class="chat-sidebar">
+        <div class="p-3 border-bottom">
+            <button class="btn btn-primary btn-sm w-100" id="newChatBtn">New chat</button>
+        </div>
+        <div class="p-3">
+            <label class="form-label text-muted small mb-2">Filter by document</label>
+            <select class="form-select form-select-sm" id="docFilter" multiple size="5">
+                <option value="">All documents</option>
+            </select>
+            <small class="text-muted d-block mt-2" style="font-size:0.75rem">Ctrl+click to select multiple</small>
+        </div>
+    </div>
+
+    <div class="chat-main d-flex flex-column">
+        <div class="chat-header">
+            <h5>Chat</h5>
+            <small>Ask questions about your documents</small>
+        </div>
+
+        <div class="chat-messages flex-grow-1" id="chatMessages">
+            <div class="welcome-message text-center py-5">
+                <i class="bi bi-chat-square-text welcome-icon d-block"></i>
+                <h4>What would you like to know?</h4>
+                <p class="text-muted small">Search policies, procedures, and internal docs.</p>
+                <div class="suggestion-chips mt-4">
+                    <button class="btn btn-outline-secondary btn-sm suggestion-chip">What is the leave policy?</button>
+                    <button class="btn btn-outline-secondary btn-sm suggestion-chip">How do I submit expenses?</button>
+                    <button class="btn btn-outline-secondary btn-sm suggestion-chip">Security guidelines</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-input">
+            <form id="chatForm" class="d-flex gap-2 align-items-end">
+                <div class="flex-grow-1">
+                    <textarea class="form-control" id="messageInput" rows="1"
+                              placeholder="Ask a question…" required></textarea>
+                </div>
+                <button type="button" class="eka-icon-btn" id="voiceBtn" title="Voice input">
+                    <i class="bi bi-mic"></i>
+                </button>
+                <button type="submit" class="btn btn-primary" id="sendBtn">
+                    <i class="bi bi-arrow-up"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<input type="hidden" id="sessionId" value="{{ session_id }}">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

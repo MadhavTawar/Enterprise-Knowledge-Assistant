@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Upload — Knowledge Assistant{% endblock %}
+
+{% block content %}
+<div class="eka-page">
+    <div class="eka-page-header">
+        <h1 class="eka-page-title">Upload</h1>
+        <p class="eka-page-subtitle">Add PDF, DOCX, or TXT files to the knowledge base</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="eka-card">
+                <div class="eka-card-body p-4">
+                    <form method="POST" action="{{ url_for('upload') }}" enctype="multipart/form-data" id="uploadForm">
+                        <div class="upload-zone text-center p-5 mb-4" id="dropZone">
+                            <i class="bi bi-cloud-arrow-up d-block mb-3"></i>
+                            <h5>Drop files here</h5>
+                            <p class="text-muted small mb-3">or browse from your computer</p>
+                            <input type="file" class="d-none" id="fileInput" name="files"
+                                   accept=".pdf,.docx,.txt" multiple>
+                            <button type="button" class="btn btn-outline-secondary btn-sm"
+                                    onclick="document.getElementById('fileInput').click()">
+                                Choose files
+                            </button>
+                            <p class="text-muted mt-3 mb-0" style="font-size:0.75rem">PDF, DOCX, TXT · max 16 MB each</p>
+                        </div>
+
+                        <div id="fileList" class="mb-4"></div>
+
+                        <div class="d-flex justify-content-between">
+                            <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary btn-sm">Back</a>
+                            <button type="submit" class="btn btn-primary btn-sm" id="uploadBtn" disabled>
+                                Upload & index
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const fileList = document.getElementById('fileList');
+    const uploadBtn = document.getElementById('uploadBtn');
+
+    function updateFileList(files) {
+        fileList.innerHTML = '';
+        if (files.length === 0) {
+            uploadBtn.disabled = true;
+            return;
+        }
+        uploadBtn.disabled = false;
+        const list = document.createElement('ul');
+        list.className = 'list-group list-group-flush border rounded';
+        Array.from(files).forEach(file => {
+            const li = document.createElement('li');
+            li.className = 'list-group-item d-flex justify-content-between align-items-center py-2';
+            li.innerHTML = `<span class="small">${file.name}</span>
+                            <span class="eka-badge eka-badge-neutral">${(file.size / 1024).toFixed(1)} KB</span>`;
+            list.appendChild(li);
+        });
+        fileList.appendChild(list);
+    }
+
+    fileInput.addEventListener('change', () => updateFileList(fileInput.files));
+    dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+    dropZone.addEventListener('drop', e => {
+        e.preventDefault();
+        dropZone.classList.remove('drag-over');
+        fileInput.files = e.dataTransfer.files;
+        updateFileList(fileInput.files);
+    });
+});
+</script>
+{% endblock %}

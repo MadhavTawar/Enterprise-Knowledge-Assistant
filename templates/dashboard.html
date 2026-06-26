@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — Knowledge Assistant{% endblock %}
+
+{% block content %}
+<div class="eka-page">
+    <div class="eka-page-header d-flex flex-wrap justify-content-between align-items-start gap-3">
+        <div>
+            <h1 class="eka-page-title">Dashboard</h1>
+            <p class="eka-page-subtitle">Documents and knowledge base overview</p>
+        </div>
+        {% if auth_user.is_admin %}
+        <div class="d-flex gap-2">
+            <a href="{{ url_for('upload') }}" class="btn btn-primary btn-sm">Upload</a>
+            <form method="POST" action="{{ url_for('rebuild_vectors') }}" class="d-inline"
+                  onsubmit="return confirm('Rebuild the entire vector database? This may take a while.')">
+                <button type="submit" class="btn btn-outline-secondary btn-sm">Rebuild index</button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <div class="stat-icon"><i class="bi bi-file-earmark-text"></i></div>
+                    <div>
+                        <div class="stat-value">{{ total_docs }}</div>
+                        <div class="stat-label">Documents</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <div class="stat-icon"><i class="bi bi-diagram-3"></i></div>
+                    <div>
+                        <div class="stat-value">{{ total_embeddings }}</div>
+                        <div class="stat-label">Embeddings</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <div class="stat-icon"><i class="bi bi-chat-left-text"></i></div>
+                    <div>
+                        <div class="stat-value">{{ total_queries }}</div>
+                        <div class="stat-label">Queries</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="eka-card">
+        <div class="eka-card-header">Uploaded documents</div>
+        <div class="card-body p-0">
+            {% if documents %}
+            <div class="table-responsive">
+                <table class="table eka-table mb-0">
+                    <thead>
+                        <tr>
+                            <th>Document</th>
+                            <th>Type</th>
+                            <th>Size</th>
+                            <th>Chunks</th>
+                            <th>Status</th>
+                            <th>Uploaded</th>
+                            {% if auth_user.is_admin %}<th></th>{% endif %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for doc in documents %}
+                        <tr>
+                            <td>{{ doc.original_name }}</td>
+                            <td><span class="eka-badge eka-badge-neutral">{{ doc.file_type | upper }}</span></td>
+                            <td class="text-muted">{{ format_file_size(doc.file_size) }}</td>
+                            <td class="text-muted">{{ doc.chunk_count }}</td>
+                            <td>
+                                {% if doc.status == 'indexed' %}
+                                <span class="eka-badge eka-badge-success">Indexed</span>
+                                {% elif doc.status == 'processing' %}
+                                <span class="eka-badge eka-badge-warn">Processing</span>
+                                {% else %}
+                                <span class="eka-badge eka-badge-danger">Failed</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-muted">{{ doc.uploaded_at[:16].replace('T', ' ') if doc.uploaded_at else '—' }}</td>
+                            {% if auth_user.is_admin %}
+                            <td>
+                                <form method="POST" action="{{ url_for('delete_document', doc_id=doc.id) }}"
+                                      onsubmit="return confirm('Delete this document and its embeddings?')">
+                                    <button type="submit" class="eka-icon-btn" title="Delete">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                            {% endif %}
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="eka-empty">
+                <i class="bi bi-folder2-open"></i>
+                <p class="mb-3">No documents yet</p>
+                {% if auth_user.is_admin %}
+                <a href="{{ url_for('upload') }}" class="btn btn-primary btn-sm">Upload a document</a>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
