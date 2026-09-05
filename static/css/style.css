@@ -1,0 +1,734 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+:root,
+[data-bs-theme="light"] {
+    --eka-font: 'Inter', system-ui, -apple-system, sans-serif;
+    --eka-bg: #f7f8fa;
+    --eka-surface: #ffffff;
+    --eka-border: #e8eaed;
+    --eka-border-strong: #d1d5db;
+    --eka-text: #111827;
+    --eka-text-muted: #6b7280;
+    --eka-text-subtle: #9ca3af;
+    --eka-accent: #0f766e;
+    --eka-accent-hover: #0d6560;
+    --eka-accent-soft: #ecfdf5;
+    --eka-accent-muted: #d1fae5;
+    --eka-sidebar-width: 260px;
+    --eka-radius: 10px;
+    --eka-radius-lg: 14px;
+    --eka-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+    --eka-nav-height: 60px;
+
+    --bs-body-font-family: var(--eka-font);
+    --bs-body-bg: var(--eka-bg);
+    --bs-body-color: var(--eka-text);
+    --bs-border-color: var(--eka-border);
+    --bs-primary: var(--eka-accent);
+    --bs-primary-rgb: 15, 118, 110;
+    --bs-link-color: var(--eka-accent);
+    --bs-link-hover-color: var(--eka-accent-hover);
+    --bs-secondary-color: var(--eka-text-muted);
+    --bs-tertiary-bg: #f3f4f6;
+    --bs-secondary-bg: #f3f4f6;
+}
+
+[data-bs-theme="dark"] {
+    --eka-bg: #0f1117;
+    --eka-surface: #161b22;
+    --eka-border: #2a3140;
+    --eka-border-strong: #3d4657;
+    --eka-text: #f3f4f6;
+    --eka-text-muted: #9ca3af;
+    --eka-text-subtle: #6b7280;
+    --eka-accent: #2dd4bf;
+    --eka-accent-hover: #5eead4;
+    --eka-accent-soft: rgba(45, 212, 191, 0.08);
+    --eka-accent-muted: rgba(45, 212, 191, 0.15);
+    --eka-shadow: none;
+
+    --bs-body-bg: var(--eka-bg);
+    --bs-body-color: var(--eka-text);
+    --bs-border-color: var(--eka-border);
+    --bs-primary: var(--eka-accent);
+    --bs-primary-rgb: 45, 212, 191;
+    --bs-link-color: var(--eka-accent);
+    --bs-link-hover-color: var(--eka-accent-hover);
+    --bs-secondary-color: var(--eka-text-muted);
+    --bs-tertiary-bg: #1c2129;
+    --bs-secondary-bg: #1c2129;
+}
+
+* {
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--eka-bg);
+    font-family: var(--eka-font);
+    letter-spacing: -0.01em;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--eka-text);
+}
+
+.text-muted {
+    color: var(--eka-text-muted) !important;
+}
+
+/* ── Navigation ── */
+.eka-navbar {
+    background: var(--eka-surface);
+    border-bottom: 1px solid var(--eka-border);
+    min-height: var(--eka-nav-height);
+    padding-block: 0.5rem;
+}
+
+.eka-navbar .navbar-brand {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--eka-text);
+    letter-spacing: -0.03em;
+}
+
+.eka-navbar .navbar-brand i {
+    color: var(--eka-accent);
+}
+
+.eka-navbar .navbar-toggler {
+    padding: 0.25rem 0.5rem;
+}
+
+.eka-navbar .navbar-toggler:focus {
+    box-shadow: none;
+}
+
+.eka-navbar .nav-link {
+    color: var(--eka-text-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.4rem 0.75rem !important;
+    border-radius: 8px;
+    transition: color 0.15s, background 0.15s;
+}
+
+.eka-navbar .nav-link:hover {
+    color: var(--eka-text);
+    background: var(--eka-accent-soft);
+}
+
+.eka-navbar .nav-link.active {
+    color: var(--eka-accent);
+    background: var(--eka-accent-soft);
+}
+
+.eka-navbar .eka-user {
+    font-size: 0.8125rem;
+    color: var(--eka-text-muted);
+}
+
+.eka-navbar .eka-role {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--eka-accent);
+    background: var(--eka-accent-soft);
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+}
+
+.eka-icon-btn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--eka-border);
+    background: transparent;
+    color: var(--eka-text-muted);
+    border-radius: 8px;
+    transition: all 0.15s;
+}
+
+.eka-icon-btn:hover {
+    color: var(--eka-text);
+    border-color: var(--eka-border-strong);
+    background: var(--eka-accent-soft);
+}
+
+/* ── Layout ── */
+.eka-page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+.eka-page-header {
+    margin-bottom: 2rem;
+}
+
+.eka-page-title {
+    font-size: 1.375rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.eka-page-subtitle {
+    font-size: 0.875rem;
+    color: var(--eka-text-muted);
+    margin: 0;
+}
+
+/* ── Cards ── */
+.eka-card {
+    background: var(--eka-surface);
+    border: 1px solid var(--eka-border);
+    border-radius: var(--eka-radius-lg);
+    box-shadow: var(--eka-shadow);
+}
+
+.eka-card-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--eka-border);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--eka-text);
+}
+
+.eka-card-body {
+    padding: 1.25rem;
+}
+
+/* ── Stats ── */
+.stat-card {
+    background: var(--eka-surface);
+    border: 1px solid var(--eka-border);
+    border-radius: var(--eka-radius-lg);
+    box-shadow: var(--eka-shadow);
+}
+
+.stat-card .card-body {
+    padding: 1.25rem;
+}
+
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--eka-text);
+    letter-spacing: -0.03em;
+}
+
+.stat-label {
+    font-size: 0.8125rem;
+    color: var(--eka-text-muted);
+}
+
+.stat-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    background: var(--eka-accent-soft);
+    color: var(--eka-accent);
+}
+
+/* ── Buttons ── */
+.btn {
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: 8px;
+    padding: 0.45rem 0.9rem;
+}
+
+.btn-primary {
+    background: var(--eka-accent);
+    border-color: var(--eka-accent);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background: var(--eka-accent-hover);
+    border-color: var(--eka-accent-hover);
+}
+
+.btn-outline-primary {
+    color: var(--eka-accent);
+    border-color: var(--eka-border-strong);
+}
+
+.btn-outline-primary:hover {
+    background: var(--eka-accent-soft);
+    border-color: var(--eka-accent);
+    color: var(--eka-accent);
+}
+
+.btn-outline-secondary {
+    color: var(--eka-text-muted);
+    border-color: var(--eka-border);
+}
+
+.btn-outline-secondary:hover {
+    background: var(--eka-tertiary-bg, #f3f4f6);
+    border-color: var(--eka-border-strong);
+    color: var(--eka-text);
+}
+
+/* ── Forms ── */
+.form-control,
+.form-select {
+    border-color: var(--eka-border);
+    border-radius: 8px;
+    font-size: 0.875rem;
+    padding: 0.55rem 0.75rem;
+    background: var(--eka-surface);
+    color: var(--eka-text);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--eka-accent);
+    box-shadow: 0 0 0 3px var(--eka-accent-muted);
+}
+
+.form-label {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--eka-text);
+    margin-bottom: 0.35rem;
+}
+
+/* ── Badges ── */
+.eka-badge {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    letter-spacing: 0.02em;
+}
+
+.eka-badge-neutral {
+    background: var(--eka-tertiary-bg, #f3f4f6);
+    color: var(--eka-text-muted);
+}
+
+.eka-badge-success {
+    background: var(--eka-accent-soft);
+    color: var(--eka-accent);
+}
+
+.eka-badge-warn {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+[data-bs-theme="dark"] .eka-badge-warn {
+    background: rgba(251, 191, 36, 0.12);
+    color: #fbbf24;
+}
+
+.eka-badge-danger {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+[data-bs-theme="dark"] .eka-badge-danger {
+    background: rgba(239, 68, 68, 0.12);
+    color: #f87171;
+}
+
+/* ── Tables ── */
+.eka-table {
+    margin: 0;
+    font-size: 0.875rem;
+}
+
+.eka-table thead th {
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--eka-text-subtle);
+    border-bottom: 1px solid var(--eka-border);
+    padding: 0.75rem 1.25rem;
+    background: transparent;
+}
+
+.eka-table tbody td {
+    padding: 0.875rem 1.25rem;
+    border-bottom: 1px solid var(--eka-border);
+    color: var(--eka-text);
+    vertical-align: middle;
+}
+
+.eka-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.eka-table tbody tr:hover {
+    background: var(--eka-accent-soft);
+}
+
+/* ── Login / Auth ── */
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--eka-bg);
+    padding: 2rem;
+}
+
+.login-card {
+    background: var(--eka-surface);
+    border: 1px solid var(--eka-border);
+    border-radius: var(--eka-radius-lg);
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: var(--eka-shadow);
+}
+
+.login-brand {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--eka-accent-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem;
+    font-size: 1.25rem;
+    color: var(--eka-accent);
+}
+
+.login-card h2 {
+    font-size: 1.25rem;
+    margin-bottom: 0.35rem;
+}
+
+.login-card .login-subtitle {
+    font-size: 0.875rem;
+    color: var(--eka-text-muted);
+    margin-bottom: 1.75rem;
+}
+
+.demo-credentials {
+    border: 1px solid var(--eka-border);
+    background: var(--eka-bg);
+    border-radius: var(--eka-radius);
+    padding: 0.875rem 1rem;
+    font-size: 0.8125rem;
+    color: var(--eka-text-muted);
+    line-height: 1.6;
+}
+
+.demo-credentials strong {
+    color: var(--eka-text);
+    font-weight: 500;
+}
+
+/* ── Upload ── */
+.upload-zone {
+    border: 1.5px dashed var(--eka-border-strong);
+    border-radius: var(--eka-radius-lg);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    background: var(--eka-bg);
+}
+
+.upload-zone:hover,
+.upload-zone.drag-over {
+    border-color: var(--eka-accent);
+    background: var(--eka-accent-soft);
+}
+
+.upload-zone i {
+    color: var(--eka-accent) !important;
+    font-size: 2rem !important;
+}
+
+.upload-zone h5 {
+    font-size: 0.9375rem;
+    font-weight: 500;
+}
+
+/* ── Chat ── */
+.chat-container {
+    height: calc(100vh - var(--eka-nav-height));
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+main.chat-main-wrapper {
+    padding: 0 !important;
+}
+
+.chat-sidebar {
+    width: var(--eka-sidebar-width);
+    border-right: 1px solid var(--eka-border);
+    background: var(--eka-surface);
+    flex-shrink: 0;
+}
+
+.chat-main {
+    flex: 1;
+    min-width: 0;
+    background: var(--eka-bg);
+}
+
+.chat-header {
+    background: var(--eka-surface);
+    border-bottom: 1px solid var(--eka-border);
+    padding: 1rem 1.5rem;
+}
+
+.chat-header h5 {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    margin-bottom: 0.1rem;
+}
+
+.chat-header small {
+    font-size: 0.8125rem;
+    color: var(--eka-text-muted);
+}
+
+.chat-messages {
+    overflow-y: auto;
+    padding: 1.5rem;
+}
+
+.chat-message {
+    margin-bottom: 1.25rem;
+    max-width: 80%;
+    animation: fadeIn 0.25s ease;
+}
+
+.chat-message.user {
+    margin-left: auto;
+}
+
+.chat-message.assistant {
+    margin-right: auto;
+}
+
+.message-bubble {
+    padding: 0.75rem 1rem;
+    border-radius: 14px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-size: 0.875rem;
+}
+
+.chat-message.user .message-bubble {
+    background: var(--eka-accent);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+}
+
+.chat-message.assistant .message-bubble {
+    background: var(--eka-surface);
+    border: 1px solid var(--eka-border);
+    color: var(--eka-text);
+    border-bottom-left-radius: 4px;
+}
+
+.message-meta {
+    font-size: 0.75rem;
+    color: var(--eka-text-subtle);
+    margin-top: 0.35rem;
+    padding: 0 0.25rem;
+}
+
+.source-citations {
+    margin-top: 0.625rem;
+    padding: 0.75rem;
+    background: var(--eka-surface);
+    border: 1px solid var(--eka-border);
+    border-radius: var(--eka-radius);
+    font-size: 0.8125rem;
+}
+
+.source-citations strong {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--eka-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.source-item {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--eka-border);
+}
+
+.source-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.confidence-badge {
+    font-size: 0.6875rem;
+    font-weight: 500;
+}
+
+.feedback-buttons {
+    margin-top: 0.5rem;
+}
+
+.feedback-buttons .btn {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.75rem;
+    border-color: var(--eka-border);
+    color: var(--eka-text-muted);
+}
+
+.suggestion-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+.suggestion-chip {
+    border-radius: 20px;
+    font-size: 0.8125rem;
+    border-color: var(--eka-border);
+    color: var(--eka-text-muted);
+}
+
+.suggestion-chip:hover {
+    border-color: var(--eka-accent);
+    color: var(--eka-accent);
+    background: var(--eka-accent-soft);
+}
+
+.welcome-message h4 {
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.welcome-message .welcome-icon {
+    font-size: 2rem;
+    color: var(--eka-accent);
+    margin-bottom: 1rem;
+}
+
+.chat-input {
+    background: var(--eka-surface);
+    border-top: 1px solid var(--eka-border);
+    padding: 1rem 1.5rem;
+}
+
+#messageInput {
+    resize: none;
+    max-height: 120px;
+    border-radius: 10px;
+    border-color: var(--eka-border);
+}
+
+#sendBtn {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+#voiceBtn.listening {
+    color: #dc3545;
+    border-color: #dc3545;
+    animation: pulse 1s infinite;
+}
+
+.typing-indicator {
+    display: flex;
+    gap: 4px;
+    padding: 0.75rem 1rem;
+    background: var(--eka-surface);
+    border: 1px solid var(--eka-border);
+    border-radius: 14px;
+    border-bottom-left-radius: 4px;
+    width: fit-content;
+}
+
+.typing-indicator span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--eka-text-subtle);
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+.typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+
+/* ── Empty states ── */
+.eka-empty {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    color: var(--eka-text-muted);
+}
+
+.eka-empty i {
+    font-size: 2rem;
+    color: var(--eka-text-subtle);
+    margin-bottom: 0.75rem;
+    display: block;
+}
+
+/* ── List groups ── */
+.list-group-item {
+    border-color: var(--eka-border);
+    font-size: 0.875rem;
+}
+
+/* ── Alerts ── */
+.alert {
+    border-radius: var(--eka-radius);
+    font-size: 0.875rem;
+    border: 1px solid var(--eka-border);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+@media (max-width: 768px) {
+    .chat-sidebar {
+        display: none;
+    }
+
+    .chat-message {
+        max-width: 92%;
+    }
+
+    .eka-page {
+        padding: 1.25rem 1rem;
+    }
+}

@@ -1,0 +1,39 @@
+IT Security Guidelines
+
+1. Password Policy
+- Minimum 12 characters with uppercase, lowercase, numbers, and symbols
+- Change passwords every 90 days
+- Do not reuse the last 5 passwords
+- Use the company-approved password manager
+
+2. Multi-Factor Authentication (MFA)
+MFA is mandatory for all employees accessing company systems. Enable MFA through the IT portal within your first week of employment.
+
+3. Data Classification
+- Public: Information approved for external sharing
+- Internal: Standard business information for employees only
+- Confidential: Sensitive business data requiring restricted access
+- Restricted: Highly sensitive data (PII, financial records, trade secrets)
+
+4. Device Security
+- Install company endpoint protection on all devices
+- Enable full-disk encryption
+- Lock screens after 5 minutes of inactivity
+- Report lost or stolen devices within 1 hour to IT Security
+
+5. Email and Phishing
+- Verify sender identity before clicking links
+- Report suspicious emails to security@company.com
+- Never share credentials via email
+- Use the "Report Phishing" button in Outlook
+
+6. Remote Work Security
+- Use company VPN for all remote access
+- Do not use public Wi-Fi without VPN
+- Ensure home network uses WPA3 encryption
+- Physical workspace should prevent shoulder surfing
+
+7. Incident Reporting
+Report security incidents immediately to security@company.com or call the 24/7 hotline: 1-800-SEC-HELP.
+
+IT Security Team | security@company.com | Extension 9911
